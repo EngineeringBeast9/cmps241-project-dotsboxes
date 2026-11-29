@@ -93,3 +93,8 @@ The course requires a small Linux distribution without a desktop and a game that
 ## Scope and integrity
 
 The core application and tests can be compiled and checked here. Successful boot/autostart on a real Alpine VM, GitHub commits by each team member, GDB/Valgrind logs generated on the target, and the oral demo need to be performed in your own environment. The author names, actual test evidence, and VM screenshots should be added before formal submission.
+
+## Team
+
+- Malek
+- Ali

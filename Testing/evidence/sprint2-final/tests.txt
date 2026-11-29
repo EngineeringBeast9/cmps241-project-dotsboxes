@@ -1,0 +1,14 @@
+cc -Iinclude -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Werror  -o build/test_core tests/test_core.c src/board.c src/input.c src/bot.c -pthread
+./build/test_core
+PASS coordinate mapping, bounds, reversed/duplicate moves, atomic rejection
+PASS single/double captures, both orientations, owner, score, extra turns
+PASS strict parsing, numeric overflow, quit/EOF, overlong-line recovery
+PASS 1000 randomized complete games, 49000 moves, A/B wins and ties
+PASS exact bot vs independent minimax (20 positions), bounded search, full game
+ALL CORE TESTS PASSED
+python3 tests/test_cli.py ./dots
+PASS CLI arguments, menu, invalid input, EOF, 49-move PvP, bot turn
+PASS complete two-process TCP game: synchronized score and all 49 moves
+PASS TCP sequencing, duplicate/illegal moves, malformed/oversized frames, disconnect
+PASS protocol version rejection, fragmented handshake, idle-prompt disconnect
+ALL INTEGRATION TESTS PASSED

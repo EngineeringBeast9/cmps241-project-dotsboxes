@@ -1,0 +1,5 @@
+PASS build
+PASS tests
+PASS self-play
+PASS gdb
+PASS valgrind

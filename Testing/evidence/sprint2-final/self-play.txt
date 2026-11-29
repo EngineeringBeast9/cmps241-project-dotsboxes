@@ -1,0 +1,2 @@
+Self-play 1: A=8 B=12; 49 unique legal edges, 20 owned boxes.
+Self-play passed: 1 games, 484753 search states/nodes.

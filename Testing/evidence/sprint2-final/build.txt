@@ -1,0 +1,9 @@
+mkdir -p build
+cc -Iinclude -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Werror -pthread -MMD -MP -c src/board.c -o build/board.o
+cc -Iinclude -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Werror -pthread -MMD -MP -c src/bot.c -o build/bot.o
+cc -Iinclude -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Werror -pthread -MMD -MP -c src/display.c -o build/display.o
+cc -Iinclude -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Werror -pthread -MMD -MP -c src/game.c -o build/game.o
+cc -Iinclude -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Werror -pthread -MMD -MP -c src/input.c -o build/input.o
+cc -Iinclude -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Werror -pthread -MMD -MP -c src/main.c -o build/main.o
+cc -Iinclude -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Werror -pthread -MMD -MP -c src/net.c -o build/net.o
+cc  -o dots build/board.o build/bot.o build/display.o build/game.o build/input.o build/main.o build/net.o -pthread

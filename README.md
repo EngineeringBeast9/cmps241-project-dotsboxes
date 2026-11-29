@@ -1,81 +1,95 @@
-# Dots and Boxes
+# Dots and Boxes in C
 
-A command-line implementation of the classic Dots and Boxes game, written in C (C99) for Alpine Linux. Developed as the CMPS 241 (Systems Programming) course project.
+Console Dots and Boxes for the AUB Fall 2026/27 course project. The board has **4 rows × 5 columns of boxes**, represented by **5 × 6 dots**. Two people can play locally, or a human can play against a hard-level computer opponent.
 
-## Features
+## Quick start
 
-- **Sprint 1:** Two-player local game on a 5 × 6 grid of dots (4 × 5 boxes), with input validation, scoring, and winner or tie detection.
-- **Sprint 2 (planned):** Player vs. Bot mode with a layered strategy: greedy captures, safe moves, and endgame chain handling, with optional minimax and alpha-beta pruning.
-- **Sprint 3 (optional):** Network play over TCP and a receiver thread with mutex-protected board state.
-
-## Requirements
-
-- GCC with C99 support
-- GNU Make
-- GDB and Valgrind (for debugging)
-- Alpine Linux (inside a VM, for the target environment)
-
-## Build
-
-```bash
+```sh
 make
+./dots
 ```
 
-Clean build artifacts:
+The program uses a numeric move: `row1 col1 row2 col2`. For example, `0 4 0 3` joins two adjacent dots in row 0. Indices start at zero; rows range from `0` to `4` and columns from `0` to `5`.
 
-```bash
+Rules:
+
+- A legal move connects two neighboring dots horizontally or vertically and cannot repeat an existing line.
+- Completing a square awards it to the moving player. A single line may complete two squares.
+- Capturing one or more squares earns another turn.
+- Play ends when all 20 squares belong to a player. The larger score wins; equal scores mean a tie.
+
+The display uses `-` for horizontal lines, `|` for vertical lines, and player letters inside claimed boxes.
+
+Main menu:
+
+1. Player vs Player
+2. Player A vs Hard Bot B
+3. Host network game (optional bonus)
+4. Join network game (optional bonus)
+0. Quit
+
+Additional command-line options:
+
+```sh
+./dots --help
+./dots --self-play 50           # 50 complete bot-vs-bot stress games
+./dots --host 5555              # host on a trusted LAN
+./dots --join 192.168.1.10 5555 # replace with host's actual IP
+```
+
+The network protocol is intended for controlled laboratory networks. It does not provide authentication or TLS encryption; do not expose its port to the public internet.
+
+## Files
+
+| Location | Purpose |
+|---|---|
+| `include/`, `src/` | Modular C headers and implementations |
+| `Makefile` | Compile, test, and debug-friendly build options |
+| `tests/` | Automated game-logic and bot tests |
+| `vm/` | Alpine Linux installation and console autostart |
+| `docs/` | Report, presentation, and debugging/complexity guidance |
+
+## Build and quality checks
+
+Run on Linux with `gcc` and `make` installed:
+
+```sh
 make clean
+make
+make test
+make sanitize
 ```
 
-## Run
+Run the game under Valgrind on a Linux machine with `valgrind` installed:
 
-```bash
-./dots_and_boxes
-```
-
-Moves are entered as four integers, `r1 c1 r2 c2`, for example `0 4 0 3`. Dots are indexed by row (0–4) and column (0–5). Only horizontally or vertically adjacent dots may be connected.
-
-## Debugging
-
-Memory check with Valgrind (the target is zero leaks and zero errors):
-
-```bash
-valgrind --leak-check=full ./dots_and_boxes
+```sh
+valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./dots
 ```
 
 Debug with GDB:
 
-```bash
-gdb ./dots_and_boxes
+```sh
+gdb --args ./dots
+# (gdb) break main
+# (gdb) run
+# (gdb) next
+# (gdb) backtrace
 ```
 
-Session logs are stored in `docs/`.
+The included report and any debugging claims must reflect **real output from the submitted revision**. Do not submit placeholder logs or claim you ran the Alpine VM if you have not done so.
 
-## Project Structure
+## Alpine VM deployment
 
-```
-.
-├── Makefile
-├── include/     # Header files (board, game, input, display, bot, net)
-├── src/         # Source files
-├── tests/       # Unit tests
-├── vm/          # Alpine VM setup and autostart notes
-└── docs/        # Report, slides, and debugging output
-```
+The course requires a small Linux distribution without a desktop and a game that launches at boot without requesting login credentials. Read [`vm/README.md`](vm/README.md) for installation, rebuild, autostart, and verification steps. Build the executable **inside Alpine** to ensure a compatible musl-linked binary.
 
-## Alpine VM Autostart
+## Team workflow
 
-Follow the [Alpine verification and autostart guide](vm/autostart.md) to run the Sprint 1 checks and verify that the VM boots directly into the game.
+1. Both teammates read the implementation and tests.
+2. Commit working increments with meaningful messages to the GitHub repository. Use separate branches and review each other's changes.
+3. Demonstrate the actual GDB/Valgrind workflow and the boot-to-game Alpine VM.
+4. Submit the final report and presentation with Sprint 2 (November 29). The optional networking/multithreading sprint is due December 3, subject to the instructor's submission instructions.
+5. Package the source and support files as `group-name.DotsAndBoxes.zip` (replace `group-name` with your team name) and upload to Moodle in addition to GitHub.
 
-## Project Plan
+## Scope and integrity
 
-The full sprint schedule, architecture, and task breakdown are in [`plan.md`](plan.md).
-
-## Team
-
-- Malek
-- Ali
-
-## Course
-
-CMPS 241, Systems Programming, Fall 2026/27
+The core application and tests can be compiled and checked here. Successful boot/autostart on a real Alpine VM, GitHub commits by each team member, GDB/Valgrind logs generated on the target, and the oral demo need to be performed in your own environment. The author names, actual test evidence, and VM screenshots should be added before formal submission.

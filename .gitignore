@@ -1,0 +1,8 @@
+build/
+dots
+.presentation-finalizer/
+*.o
+*.d
+*.zip
+*.rar
+__pycache__/

@@ -1,0 +1,37 @@
+Dots and Boxes verification record
+=================================
+Environment: Linux C11/GCC build in the development container, November 2, 2026.
+Command: make test
+Result: PASS (loopback networking tested with local sockets enabled).
+
+Unit tests:
+PASS coordinate mapping, bounds, reversed/duplicate moves, atomic rejection
+PASS single/double captures, both orientations, owner, score, extra turns
+PASS strict parsing, numeric overflow, quit/EOF, overlong-line recovery
+PASS 1000 randomized complete games, 49000 moves, A/B wins and ties
+PASS exact bot vs independent minimax (20 positions), bounded search, full game
+ALL CORE TESTS PASSED
+
+Integration tests:
+PASS CLI arguments, menu, invalid input, EOF, 49-move PvP, bot turn
+PASS complete two-process TCP game: synchronized score and all 49 moves
+PASS TCP sequencing, duplicate/illegal moves, malformed/oversized frames, disconnect
+PASS protocol version rejection, fragmented handshake, idle-prompt disconnect
+ALL INTEGRATION TESTS PASSED
+
+Additional sanitizer and stress checks:
+- make sanitize: PASS, observed in the development environment.
+- AddressSanitizer + UndefinedBehaviorSanitizer + LeakSanitizer on the core
+  suite and the complete CLI/TCP integration suite: PASS.
+- 50 complete hard-bot self-play games: PASS, all 49 unique edges and all 20 boxes
+  in each game. Aggregate search nodes: 18,754,567 (implementation-agent run).
+
+Remaining target-environment evidence:
+- GDB: not installed in the development container. Run make gdb-check in Alpine.
+- Valgrind: not installed in the development container. Run make valgrind in Alpine.
+- Alpine VM: boot-to-game autostart has not yet been demonstrated in a real VM.
+- GitHub/Moodle: external publication and submission are not performed here.
+- Oral presentation: both teammates must rehearse the implementation and demo.
+
+This log is a concise record of observed test output, not a substitute for the
+target-VM debugging logs or screenshots required by the course.
